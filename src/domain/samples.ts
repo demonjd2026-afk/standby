@@ -28,9 +28,9 @@ const M = 60;
 export function awardsNight(): Rundown {
   const cols = [
     column('Stage', 'select', 150, ['Main', 'B-stage', 'House', 'Screens only']),
-    column('Audio', 'text', 190),
-    column('Lights', 'text', 190),
-    column('Script', 'script', 320),
+    column('Audio', 'text', 180),
+    column('Lights', 'text', 180),
+    column('Script', 'script', 300),
   ];
   return base('Lantern Awards 2026', 18 * H + 30 * M, cols, [
     'Doors',

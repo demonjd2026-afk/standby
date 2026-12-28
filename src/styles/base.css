@@ -92,5 +92,5 @@ kbd { font: 600 var(--t-xs)/1 'Archivo Variable', sans-serif; padding: 3px 6px; 
 .notice a { text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition: none !important; }
 }

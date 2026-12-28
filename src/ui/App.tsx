@@ -8,7 +8,7 @@ import { LibraryPage } from './LibraryPage';
 import { Prompter, StageScreen } from './Outputs';
 import { Toasts } from './Toasts';
 
-const LIGHTS = 'standby:v1:lights';
+export const LIGHTS = 'standby:v1:lights';
 
 export function App({ library, prefs }: { library: Library; prefs: Pick<Storage, 'getItem' | 'setItem'> }) {
   const [page, id, view] = useRoute();

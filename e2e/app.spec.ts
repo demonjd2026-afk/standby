@@ -186,6 +186,11 @@ for (const lights of ['down', 'up']) {
   });
 }
 
+test('the sample table fits a 1440px window, even with a wide scrollbar', async ({ page }) => {
+  await page.setViewportSize({ width: 1440 - 17, height: 900 });
+  expect(await page.locator('.scroller').evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+});
+
 for (const width of [390, 768, 1024]) {
   test(`the page never scrolls sideways at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
