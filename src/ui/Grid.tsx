@@ -42,6 +42,7 @@ export function Grid({ session, snap, selected, setSelected, run, jump }: Props)
   const [follow, setFollow] = useState(true);
   const [drag, setDrag] = useState<{ ids: Id[]; before: Id | null; y: number } | null>(null);
   const lastPick = useRef<Id | null>(null);
+  const pending = useRef<string | null>(null);
 
   const second = useNow(1000, live !== null);
   const plan = live ? project(doc, schedule, live, second) : null;
@@ -59,13 +60,18 @@ export function Grid({ session, snap, selected, setSelected, run, jump }: Props)
   const activeCol = active && activeRow === active.id ? active.col : 'title';
 
   const focusCell = (id: Id, col: string) => {
+    pending.current = `${id}:${col}`;
     setActive({ id, col });
-    requestAnimationFrame(() => {
-      const el = body.current?.querySelector<HTMLElement>(`[data-cell="${id}:${col}"]`);
-      el?.focus({ preventScroll: true });
-      el?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    });
   };
+  // Move focus in the same step as the render, before the next key can arrive. Waiting a frame
+  // let a fast typist's next key land on the wrong row.
+  useLayoutEffect(() => {
+    if (pending.current === null) return;
+    const el = body.current?.querySelector<HTMLElement>(`[data-cell="${pending.current}"]`);
+    pending.current = null;
+    el?.focus({ preventScroll: true });
+    el?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
   const step = (id: Id, col: string, dy: number, dx: number) => {
     const y = Math.max(0, Math.min(visible.length - 1, visible.findIndex((r) => r.id === id) + dy));
     const row = visible[y];

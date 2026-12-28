@@ -92,6 +92,23 @@ test('keyboard only: add, name, move, duplicate, delete, undo', async ({ page })
   await expect(page.locator('.cue')).toHaveCount(count + 2);
 });
 
+test('a fast next key acts on the right row, even when the screen is slow to refresh', async ({ page }) => {
+  await page.addInitScript(() => {
+    const frame = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (run) => window.setTimeout(() => frame(run), 120);
+  });
+  await page.reload();
+  await page.waitForSelector('.cue');
+  await cell(page, 0, 'title').focus();
+  await page.keyboard.press('Control+Enter');
+  await page.keyboard.type('Sound check');
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('Alt+ArrowUp');
+  await expect(cell(page, 0, 'title')).toContainText('Sound check');
+  await expect(cell(page, 0, 'title')).toBeFocused();
+});
+
 test('runs a show, survives a reload, and will not lose the cue on air', async ({ page }) => {
   await page.keyboard.press('Shift+Space');
   await expect(page.locator('[data-state=live] .title')).toHaveText('House open');
