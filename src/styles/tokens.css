@@ -1,0 +1,27 @@
+/* Colours come from backstage: blue running light, red tally for on air, green for next. */
+:root {
+  --bg: #14213d; --panel: #1b2b4d; --raised: #253962; --sunk: #101b33;
+  --line: #2b4070; --line-strong: #4562a0;
+  --ink: #edf2fc; --soft: #b0c0e0; --faint: #90a4cd;
+  --live: #ff5a4d; --live-on: #2a0906; --live-ink: #ff8579; --live-wash: #4a2745; --live-fill: #70314b;
+  --next: #4fd69c; --next-ink: #0b2a1f; --warn: #ffc14d; --focus: #8fc3ff;
+  --shadow: 0 18px 44px #060c1c99, 0 2px 6px #060c1c66;
+
+  --c-red: #ff6f61; --c-amber: #ffbe4f; --c-green: #58d191; --c-teal: #45cbd1; --c-blue: #6ea8ff; --c-violet: #a98cff; --c-pink: #ff85bd; --c-none: transparent;
+
+  --t-xs: 0.75rem; --t-sm: 0.8125rem; --t-md: 0.9375rem; --t-lg: 1.125rem; --t-xl: 1.5rem; --t-clock: clamp(2.75rem, 5vw, 4rem);
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 40px;
+  --r1: 4px; --r2: 8px; --r3: 14px;
+  --quick: 140ms; --glide: 460ms; --out: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: dark;
+}
+:root[data-lights='up'] {
+  --bg: #e9eef8; --panel: #ffffff; --raised: #f1f5fc; --sunk: #dce4f2;
+  --line: #cdd8ec; --line-strong: #8a9fc8;
+  --ink: #14213d; --soft: #415578; --faint: #485b80;
+  --live: #d92d20; --live-on: #ffffff; --live-ink: #b42318; --live-wash: #ffe7e3; --live-fill: #ffcdc6;
+  --next: #12805a; --next-ink: #ffffff; --warn: #8a5a00; --focus: #1f5fc4;
+  --shadow: 0 18px 44px #14213d33, 0 2px 6px #14213d1f;
+  --c-red: #e0483a; --c-amber: #e0980f; --c-green: #23a266; --c-teal: #119aa1; --c-blue: #3478e5; --c-violet: #7a58e0; --c-pink: #dc4f92;
+  color-scheme: light;
+}
