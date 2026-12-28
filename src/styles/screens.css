@@ -26,11 +26,11 @@
 .stage-bar { height: 1.6vmin; min-height: 6px; margin: 2vmin 0 3vmin; background: color-mix(in srgb, var(--tone) 22%, transparent); border-radius: 99px; overflow: hidden; }
 .stage-bar i { display: block; height: 100%; background: var(--tone); transform-origin: left; transition: transform 250ms linear; }
 
-.prompter { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #000; color: #fff; }
+.prompter { height: 100dvh; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr); background: #000; color: #fff; }
 .prompter-bar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s3); padding: var(--s2) var(--s4); background: var(--panel); color: var(--ink); font-size: var(--t-sm); }
 .prompter-bar label, .stepper { display: flex; align-items: center; gap: var(--s2); } .prompter-bar input { accent-color: var(--next); width: 120px; }
 .prompter-time { font-size: var(--t-xl); font-weight: 700; }
-.prompter-text { overflow: auto; padding: 24vh 8vw 80vh; line-height: 1.32; font-weight: 600; scroll-padding-top: 24vh; }
+.prompter-text { position: relative; overflow: auto; padding: 24vh 8vw 80vh; line-height: 1.32; font-weight: 600; }
 .prompter-text[data-mirror] { transform: scaleX(-1); }
 .prompter-text section { max-width: 24em; margin: 0 auto 1.2em; opacity: .55; transition: opacity var(--glide); } .prompter-text section[data-live] { opacity: 1; }
 .prompter-text h2 { font-size: .38em; font-weight: 650; color: #ffc14d; margin-bottom: .4em; } .prompter-text p { white-space: pre-line; }

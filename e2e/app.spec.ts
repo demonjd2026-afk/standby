@@ -134,6 +134,18 @@ test('stage screen in a second window follows the operator', async ({ page, cont
   await expect(stage.locator('header b')).toHaveText('Five-minute call');
 });
 
+test('prompter follows the show and keeps its toolbar in view', async ({ page, context }) => {
+  const prompter = await context.newPage();
+  await prompter.goto(`${page.url()}/prompter`);
+  await page.keyboard.press('Shift+Space');
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('Space');
+  const line = prompter.locator('[data-live] h2');
+  await expect(line).toHaveText('Host welcome');
+  await expect(line).toBeInViewport();
+  await expect(prompter.getByRole('button', { name: 'Scroll' })).toBeInViewport({ ratio: 1 });
+  expect(await prompter.evaluate(() => document.scrollingElement!.scrollTop)).toBe(0);
+});
+
 test('typed HTML stays text', async ({ page }) => {
   await cell(page, 0, 'title').click();
   await page.keyboard.press('Enter');

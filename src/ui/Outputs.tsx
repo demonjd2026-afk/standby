@@ -50,7 +50,10 @@ export function Prompter({ session }: { session: Session }) {
 
   useEffect(() => {
     if (!live) return;
-    box.current?.querySelector(`[data-line="${live.cueId}"]`)?.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+    // Scroll the text only. scrollIntoView would also move the page and hide the toolbar.
+    const el = box.current;
+    const line = el?.querySelector<HTMLElement>(`[data-line="${live.cueId}"]`);
+    if (el && line) el.scrollTo({ top: line.offsetTop - el.clientHeight * 0.24, behavior: calm() ? 'auto' : 'smooth' });
   }, [live?.cueId]); // eslint-disable-line
 
   useEffect(() => {
